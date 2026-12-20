@@ -31,6 +31,14 @@ npm run preview  # serve the build
 
 WebHID and the Keyboard Map API need a secure context, so use `localhost` or HTTPS.
 
+## Deploy
+
+Every push to `main` builds the site and publishes it to GitHub Pages at <https://deovandski.github.io/Deo-keyboard-tester/>, through the Website workflow (`.github/workflows/pages.yml`), the same way as the repo template. Build and publish are separate jobs, so if a publish fails on a GitHub hiccup, "Re-run failed jobs" runs only the publish.
+
+One-time setup: **Settings › Pages › Build and deployment › Source = GitHub Actions**. `base` in `vite.config.js` must stay `/Deo-keyboard-tester/` (the repository name), or the live page loads without its script and styles.
+
+The CI workflow builds every pull request and checks that no secrets or signing keys are committed.
+
 ## Stack
 
 React 19 and Vite 8 with `@vitejs/plugin-react`. No other runtime dependencies.
