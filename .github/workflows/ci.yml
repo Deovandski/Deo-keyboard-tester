@@ -20,6 +20,17 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      # The same as npm test, and how much of the code it runs, for the badges in README.md.
+      - name: Tests
+        run: npm run test:report
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        with:
+          name: test-results
+          path: |
+            tests.xml
+            coverage.lcov
+          retention-days: 5
       - name: Build the site
         run: npm run build
       # Vite must build with the GitHub Pages path, or the live site loads with no script or styles.
@@ -44,3 +55,26 @@ jobs:
             echo "$bad"
             exit 1
           fi
+
+  # Redraws the two badges in README.md after a merge, with Deo's shared script (Repo-Badges). The pictures are on the
+  # "badges" branch, so never delete it. The only job that may write, and it only reports: a low number never fails it.
+  badges:
+    name: Badges for the README
+    needs: site
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-results
+      - uses: Deovandski/Repo-Badges@main
+        with:
+          tests: tests.xml
+          coverage: coverage.lcov
+          source: |
+            src/**/*.js
+            src/**/*.jsx
