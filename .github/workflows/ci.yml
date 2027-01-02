@@ -56,7 +56,7 @@ jobs:
             exit 1
           fi
 
-  # Redraws the two badges in README.md after a merge, with Deo's shared script (Repo-Badges). The pictures are on the
+  # Redraws the badges in README.md after a merge, with Deo's shared script (Repo-Badges). The pictures are on the
   # "badges" branch, so never delete it. The only job that may write, and it only reports: a low number never fails it.
   badges:
     name: Badges for the README
@@ -73,6 +73,7 @@ jobs:
           name: test-results
       - uses: Deovandski/Repo-Badges@main
         with:
+          group: Deovandski Website   # the Claude project that looks after this repository
           tests: tests.xml
           coverage: coverage.lcov
           source: |

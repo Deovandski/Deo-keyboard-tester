@@ -1,6 +1,6 @@
 # Deo-keyboard-tester
 
-[![Tests](https://raw.githubusercontent.com/Deovandski/Deo-keyboard-tester/badges/tests.svg)](https://github.com/Deovandski/Deo-keyboard-tester/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deo-keyboard-tester/badges/coverage.svg)](https://github.com/Deovandski/Deo-keyboard-tester/actions/workflows/ci.yml)
+[![Group](https://raw.githubusercontent.com/Deovandski/Deo-keyboard-tester/badges/group.svg)](https://github.com/Deovandski/Repo-Badges#who-uses-it) [![Tests](https://raw.githubusercontent.com/Deovandski/Deo-keyboard-tester/badges/tests.svg)](https://github.com/Deovandski/Deo-keyboard-tester/actions/workflows/ci.yml) [![Coverage](https://raw.githubusercontent.com/Deovandski/Deo-keyboard-tester/badges/coverage.svg)](https://github.com/Deovandski/Deo-keyboard-tester/actions/workflows/ci.yml)
 
 Just a simple React.js website I span up to learn more about Claude and refresh my React.js skills
 
@@ -41,7 +41,7 @@ Every push to `main` builds the site and publishes it to GitHub Pages at <https:
 
 One-time setup: **Settings › Pages › Build and deployment › Source = GitHub Actions**. `base` in `vite.config.js` must stay `/Deo-keyboard-tester/` (the repository name), or the live page loads without its script and styles.
 
-The CI workflow tests and builds every pull request and checks that no secrets or signing keys are committed. After a merge it redraws the two badges at the top, with [Repo-Badges](https://github.com/Deovandski/Repo-Badges).
+The CI workflow tests and builds every pull request and checks that no secrets or signing keys are committed. After a merge it redraws the badges at the top, with [Repo-Badges](https://github.com/Deovandski/Repo-Badges).
 
 ## Stack
 
